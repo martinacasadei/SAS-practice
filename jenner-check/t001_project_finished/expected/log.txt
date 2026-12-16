@@ -1,0 +1,322 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample inputs standing in for the author's private data library */
+5          libname data '.';
+NOTE: Libref DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5dd4dd0bcef44e2ebf0a3ca109a93d9c
+6          data data.class_birthdate;
+7            input Name $ Gender $ Age Height Weight Birthdate : date9.;
+8            datalines;
+27         ;
+28         run;
+
+NOTE: The data set DATA.CLASS_BIRTHDATE has 18 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29         data data.class_teachers;
+30           input Name $ Teacher : $10.;
+31           datalines;
+50         ;
+51         run;
+
+NOTE: The data set DATA.CLASS_TEACHERS has 18 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         data data.class_quiz;
+53           input Name $ quiz1-quiz5;
+54           datalines;
+73         ;
+74         run;
+
+NOTE: The data set DATA.CLASS_QUIZ has 18 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         libname data '.';
+NOTE: Libref DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5dd4dd0bcef44e2ebf0a3ca109a93d9c
+77
+78         *Class_1 - Name Gender Age Height Weight Birthdate;
+79         data class_1;
+80              set data.class_birthdate;
+81              format Birthdate date9.; *9=lenght of the format;
+82              Height=round(Height/39.37,0.01);
+83              Weight=round(Weight/2.205,0.01);
+84         run;
+
+NOTE: There were 18 observations read from the data set DATA.CLASS_BIRTHDATE.
+NOTE: The data set WORK.CLASS_1 has 18 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+85
+86         *Sort dataset class_1;
+87         proc sort data=work.class_1;
+88         	by name;
+89         run;
+NOTE: There were 18 observations read from the data set WORK.CLASS_1.
+NOTE: The data set WORK.CLASS_1 has 18 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+90
+91         *Class_2 - Name First Letter of Teacher;
+92         data class_2;
+93              set data.class_teachers;
+94              keep Teacher Name;
+95              format Teacher $1.; *w=1, spaces shown;
+96         run;
+
+NOTE: There were 18 observations read from the data set DATA.CLASS_TEACHERS.
+NOTE: The data set WORK.CLASS_2 has 18 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+97
+98         *Sort dataset class_2;
+99         proc sort data=work.class_2;
+100        	by name;
+101        run;
+NOTE: There were 18 observations read from the data set WORK.CLASS_2.
+NOTE: The data set WORK.CLASS_2 has 18 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103        *Class_3 - Name Quiz1-Quiz5;
+104        data class_3;
+105             set data.class_quiz;
+106        run;
+
+NOTE: There were 18 observations read from the data set DATA.CLASS_QUIZ.
+NOTE: The data set WORK.CLASS_3 has 18 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107
+108        *Sort dataset class_3;
+109        proc sort data=work.class_3;
+110        	by name;
+111        run;
+NOTE: There were 18 observations read from the data set WORK.CLASS_3.
+NOTE: The data set WORK.CLASS_3 has 18 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        *Merging all dataset;
+114        data class;
+115             merge class_1 class_2 class_3;
+116             by Name;
+117        run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS_1.
+NOTE: There were 18 observations read from the data set WORK.CLASS_2.
+NOTE: There were 18 observations read from the data set WORK.CLASS_3.
+NOTE: The data set WORK.CLASS has 18 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+118
+119
+120        *Update results (using array);
+121        data class_;
+122        	set class;
+123        	array add(*) quiz1-quiz5;
+124        	if teacher="Thomas" then do;
+125        		do i=1 to 5;
+126        			if (add(i) ne . ) then add(i)=add(i)+0.5;
+127        		end;
+128        	end;
+129        	drop i;
+130        run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS.
+NOTE: The data set WORK.CLASS_ has 18 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+131
+132        *Character variable Quiz_c1-Quiz_c5;
+133        proc format;
+134        	*character;
+135        	value $charqz	'4'='Not good at all'
+136        					'5'='Not very good'
+137        					'6'='Neither good nor bad'
+138        					'7','8'='Fairly good'
+139        					'9','10'='Very good'
+140        					'11'='Excellent'
+141        					'.'='Absent';
+142        run;
+NOTE: Format $CHARQZ has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143
+144        data class_c;
+145        	set work.class_;
+146        	quiz_c1=put(quiz1,25. -L);
+147        	quiz_c2=put(quiz2,25. -L);
+148        	quiz_c3=put(quiz3,25. -L);
+149        	quiz_c4=put(quiz4,25. -L);
+150        	quiz_c5=put(quiz5,25. -L);
+151        	format quiz_c1-quiz_c5 $charqz.;
+152        run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS_.
+NOTE: The data set WORK.CLASS_C has 18 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+153
+154        *Lenght of char variables;
+155        data class;
+156        	set work.class_c;
+157        	length quiz_c1 quiz_c2 quiz_c3 quiz_c4 quiz_c5 $25.;
+158        run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS_C.
+NOTE: The data set WORK.CLASS has 18 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+159
+160        *Report of 'Class' (with Title and Label);
+161        ods pdf file="students.pdf";
+162        options nodate nonumber;
+163        title "All students' quizzes results";
+164        Proc report data=work.class
+165        	style(report)=[rules=groups frame=void]
+166        	style(header)=[background=white font_face=arial font_weight= bold font_size=8pt];
+167        	column  gender name age height weight birthdate teacher quiz1-quiz5 name quiz_c1-quiz_c5;
+168        	define gender / order noprint;
+169        	define HEIGHT /display"HEIGHT (Meters)";
+170        	define weight /display "WEIGHT (Kilos)";
+171
+172        	compute before gender /style={font_face=arial font_size=8pt};
+173        		line  "gender: "gender $1.;
+174        	endcomp;
+175        	compute after _page_ /style={font_face=arial font_size=6pt};
+176        		line "Report group by gender";
+177        	endcomp;
+178        Run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179        title;
+180        ods pdf close;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_5dd4dd0bcef44e2ebf0a3ca109a93d9c/students.pdf.
+181        ods html;
+NOTE: ODS HTML: no FILE=/BODY= given; defaulting output to sashtml.htm.
+NOTE: ODS HTML: Destination opened (file=sashtml.htm).
+182
+183        *Mean of the quizzes for each student;
+184        *Compute the mean excluding missing values;
+185        data class_mean;
+186             set work.class;
+187             Mean_Quiz=mean(quiz1,quiz2,quiz3,quiz4,quiz5);
+188        run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS.
+NOTE: The data set WORK.CLASS_MEAN has 18 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+189
+190
+191        *Table for Mean_Quiz;
+192        proc means data=class_mean maxdec=2;
+193             class Gender;
+194             var Mean_Quiz;
+195             output out=Table;
+196        run;
+NOTE: The data set WORK.TABLE has 15 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+197
+198        *RESULTS' COMMENTS: Females have better grades (mean F=7.82 mean M=7.48);
+199
+200
+201        *Height divided in taller/smaller than the mean categories;
+202        proc means data=class;
+203                   var Height;
+204                   output out=Mean_Height;
+205        run;
+NOTE: The data set WORK.MEAN_HEIGHT has 5 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+206
+207        *Add the column n_Height (Mean_Height=1.5833590=1.59);
+208        data n_class;
+209             set class;
+210             length n_Height $25.;
+211             if Height>1.59 then n_Height="Taller than the mean";
+212             else n_Height="Smaller than the mean";
+213        run;
+
+NOTE: There were 18 observations read from the data set WORK.CLASS.
+NOTE: The data set WORK.N_CLASS has 18 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+214
+215
+216        *Two-way table Gender/n_Height;
+217        proc freq data=n_class;
+218             table Gender*n_Height / list;
+219        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

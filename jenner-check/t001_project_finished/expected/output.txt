@@ -1,0 +1,91 @@
+                                             All students' quizzes results
+
+                                                       T
+                                                       e
+                                                       a
+                                                       c
+                                                       h
+                         HEIGHT     WEIGHT             e
+ Name            Age   (Meters)    (Kilos)  Birthdate  r      quiz1      quiz2      quiz3      quiz4      quiz5  Name
+gender: F
+ Alice            13       1.44       38.1  12JAN2007  T        7.5        8.5        9.5        6.5        7.5  Alice
+ Barbara          13       1.66      44.44  03MAR2007  T        8.5        9.5       10.5        7.5        8.5  Barbara
+ Carol            14        1.6      46.49  21JUL2006  M          5          6          7          8          6  Carol
+ Jane             12       1.52      38.32  08FEB2008  M          7          7          8          8          9  Jane
+ Janet            15       1.59      51.02  19APR2005  T        4.5        5.5        6.5        5.5          .  Janet
+ Joyce            11        1.3       22.9  25DEC2009  M          6          7          7          8          8  Joyce
+ Judy             14       1.63      40.82  14MAY2006  T        9.5        9.5       10.5       10.5        9.5  Judy
+ Louise           12       1.43      34.92  07AUG2008  M          5          4          6          7          7  Louise
+ Mary             15       1.69      50.79  29JAN2005  T        8.5        8.5        9.5        9.5       10.5  Mary
+gender: M
+ Henry            14       1.61      46.49  15SEP2006  M          6          7          .          5          7  Henry
+ James            12       1.46      37.64  30NOV2008  T        9.5       10.5        8.5        9.5       10.5  James
+ Jeffrey          13       1.59       38.1  02JUN2007  M          8          6          7          7          8  Jeffrey
+ John             12        1.5      45.12  11OCT2008  T       10.5        9.5        9.5        8.5        9.5  John
+ Philip           16       1.83      68.03  17MAR2004  M          7          .          8          6          7  Philip
+ Robert           12       1.65      58.05  05JUL2008  T        6.5        6.5        7.5        7.5        8.5  Robert
+ Ronald           15        1.7      60.32  23NOV2005  M          9          8          8          9          9  Ronald
+ Thomas           11       1.46      38.55  09APR2009  M          4          5          5          6          6  Thomas
+ William          15       1.69      50.79  31AUG2005  T        7.5        8.5        7.5        8.5        9.5  William
+Report group by gender
+                                             All students' quizzes results
+
+
+
+
+
+
+
+      quiz_c1               quiz_c2               quiz_c3               quiz_c4               quiz_c5
+gender: F
+      Fairly good           Very good             Very good             Fairly good           Fairly good
+      Very good             Very good             Excellent             Fairly good           Very good
+      Not very good         Neither good nor bad  Fairly good           Fairly good           Neither good nor bad
+      Fairly good           Fairly good           Fairly good           Fairly good           Very good
+      Not very good         Neither good nor bad  Fairly good           Neither good nor bad  Absent
+      Neither good nor bad  Fairly good           Fairly good           Fairly good           Fairly good
+      Very good             Very good             Excellent             Excellent             Very good
+      Not very good         Not good at all       Neither good nor bad  Fairly good           Fairly good
+      Very good             Very good             Very good             Very good             Excellent
+gender: M
+      Neither good nor bad  Fairly good           Absent                Not very good         Fairly good
+      Very good             Excellent             Very good             Very good             Excellent
+      Fairly good           Neither good nor bad  Fairly good           Fairly good           Fairly good
+      Excellent             Very good             Very good             Very good             Very good
+      Fairly good           Absent                Fairly good           Neither good nor bad  Fairly good
+      Fairly good           Fairly good           Fairly good           Fairly good           Very good
+      Very good             Fairly good           Fairly good           Very good             Very good
+      Not good at all       Not very good         Not very good         Neither good nor bad  Neither good nor bad
+      Fairly good           Very good             Fairly good           Very good             Very good
+Report group by gender
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : Mean_Quiz
+
+                               N
+                 Gender      Obs     N            Mean         Std Dev         Minimum         Maximum
+                 -------------------------------------------------------------------------------------
+                 F             9     9            7.63            1.55            5.50            9.90
+
+                 M             9     9            7.67            1.49            5.20            9.70
+                 -------------------------------------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Height
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           18       1.5750000       0.1272446       1.3000000       1.8300000
+                           ------------------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+                  Gender    n_Height                 Frequency    Percent    Cumulative    Cumulative
+                                                                              Frequency       Percent
+                  -----------------------------------------------------------------------------------
+                  F         Smaller than the mean            5     27.78             5        27.78
+                  F         Taller than the mean             4     22.22             9        50.00
+                  M         Smaller than the mean            4     22.22            13        72.22
+                  M         Taller than the mean             5     27.78            18       100.00
+

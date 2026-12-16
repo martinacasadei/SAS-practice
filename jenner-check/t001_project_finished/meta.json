@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_project_finished",
+  "source_file": "project finished.sas",
+  "source_blob_sha": "8437783bf61d9b7657ee208e51f7bbe8ebdcce6c",
+  "source_commit": "695781578afa9971d073251c171cc23ae2d1cbc5",
+  "notes": "Class-roster merge, quiz bonus array, PROC FORMAT, PROC REPORT, MEANS and FREQ. Only edits: LIBNAME and ODS PDF paths made relative; the three input tables are 18-row sample data written in autoexec.sas."
+}
